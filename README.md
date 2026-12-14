@@ -1,36 +1,54 @@
-# Umar AC — main page
+# Umar AC website
 
-Arabic (Kuwaiti) landing page for **Umar AC**: AC repair, freon refill, cleaning, installation and central AC across Kuwait.
+Arabic (Kuwaiti) website for **Umar AC**: AC repair and maintenance, plus fridge and washing machine repair, across Kuwait.
 Call / WhatsApp: **6761 5855** (+965 6761 5855)
 
-Everything is in one file, `index.html`. No build step, no frameworks.
+## What's in this folder
 
-## Put it online (GitHub Pages, free)
+- `index.html`: the home page
+- Main pages: `services/`, `asaar-mukayefat/` (prices, no numbers), `contact/`, `fridge-repair/`, `washing-machine-repair/`, `blog/`
+- 6 area pages: `تصليح-مكيفات-العاصمة/`, `تصليح-مكيفات-حولي/`, `تصليح-مكيفات-الفروانية/`, `تصليح-مكيفات-الأحمدي/`, `تصليح-مكيفات-الجهراء/`, `تصليح-مكيفات-مبارك-الكبير/`
+- 4 service pages: `تصليح-مكيفات/`, `صيانة-مكيفات/`, `فني-تكييف/`, `تصليح-أجهزة-كهربائية/`
+- 12 blog posts inside `blog/`
+- `assets/`: the shared design (`style.css`), the buttons and widgets (`site.js`), the ads tracking file (`tracking.js`), the logo (`logo-mark.svg`, `wordmark.svg`, `wordmark-white.svg`), the browser-tab icons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) and the link-preview picture shown when the site is shared on WhatsApp (`og.jpg`)
+- `404.html` (page-not-found) and `sitemap.xml` (for Google Search Console)
 
-1. On GitHub, create a new **public** repository, e.g. `umar-ac`.
-2. In the repo click **Add file → Upload files**, drag in `index.html` (and this README), then **Commit changes**.
-3. Go to **Settings → Pages**. Under *Build and deployment* pick **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. Wait 1–2 minutes. The site goes live at `https://YOUR-USERNAME.github.io/umar-ac/` (the link also shows at the top of Settings → Pages).
+Each page is a folder with an `index.html` inside, so addresses look like `.../services/`.
 
-To use the client's own domain later: **Settings → Pages → Custom domain**.
+## Upload to GitHub (replaces the old site)
 
-## Before running ads
+1. Unzip `umarac-site.zip` and open the `umarac-site` folder.
+2. In the repo (github.com/usmanmuniir/umarac) click **Add file → Upload files**.
+3. Select **everything inside** the `umarac-site` folder (all files and all folders) and drag it into the upload box. Folders upload with their contents.
+4. Click **Commit changes**. GitHub Pages republishes in 1–2 minutes.
 
-- The 3 reviews are **samples for the client presentation**. Each one is marked "نموذج للعرض". Replace them with 3 real reviews (from the client's Google Maps page, or customers' WhatsApp messages with their permission) before you run ads. Search `index.html` for `نموذج للعرض`.
-- Confirm with the client: 24/7 service, all 6 governorates, K-Net or cash payment, price agreed before work starts, and the warranty.
+Live site: https://usmanmuniir.github.io/umarac/
 
-## Changing the phone number
+## Ads tracking (one file for the whole site)
 
-Find and replace in `index.html`:
+Open `assets/tracking.js` and paste the JavaScript of your Google Tag Manager or Meta Pixel code (without the `<script>` tags). That file loads on every page.
 
-- `96567615855`: call and WhatsApp links
-- `6761 5855`: the number shown on the page
-- `67615855`: the number the "copy number" button copies
+Every call and WhatsApp click already:
 
-## Ads tracking (Meta / Google)
+- pushes `call_click` / `whatsapp_click` to `dataLayer`, with `cta_location` (hero, header, sticky_bar, services_repair, area_hero, blog_…, contact_form…). In GTM, add a *Custom Event* trigger on those event names.
+- fires `fbq('track', 'Contact')` when the Meta Pixel is installed.
 
-Paste your Google Tag Manager or Meta Pixel code where the `ADS TRACKING` comment sits in `<head>`. After that:
+## Google reviews
 
-- Every call and WhatsApp click pushes `call_click` / `whatsapp_click` to `dataLayer`, with `cta_location` (hero, header, sticky_bar, hero_problem, service_repair, service_gas, send_photo, areas, call_fab, call_widget, wa_widget, final_cta, footer…). In GTM, add a *Custom Event* trigger on those event names.
-- If the Meta Pixel is installed, each click also fires `fbq('track', 'Contact')`.
-- Each WhatsApp button sends its own pre-typed message, so the chat itself also shows which button the lead came from.
+The home page, services, fridge, washer, area, keyword and contact pages show 4 real reviews, copied word for word
+(original spelling kept) from the business's Google Maps listing on 13 Dec 2026, when it had a 5.0 rating from 31 reviews.
+The buttons "شوف كل التقييمات على Google" open that listing.
+
+If the rating changes, find and replace `<b class="ltr">5.0</b>` in all files.
+
+## Changing the phone number later
+
+Find and replace in all files: `96567615855`, `6761 5855` and `67615855`.
+
+## Custom domain later
+
+Settings → Pages → Custom domain. The site's links keep working on the new domain, but `sitemap.xml`, `404.html` and the link-preview picture address (`og:image` in every page) contain the github.io address and need regenerating.
+
+## Confirm with the client before running ads
+
+24/7 service, all 6 governorates, 16+ years of experience, K-Net or cash payment, price told before work starts, the warranty, and fridge and washer repair at home.
