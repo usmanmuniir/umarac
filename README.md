@@ -22,7 +22,7 @@ Each page is a folder with an `index.html` inside, so addresses look like `.../s
 3. Select **everything inside** the `umarac-site` folder (all files and all folders) and drag it into the upload box. Folders upload with their contents.
 4. Click **Commit changes**. GitHub Pages republishes in 1–2 minutes.
 
-Live site: https://usmanmuniir.github.io/umarac/
+Live site: https://umarac.oudzy.com/ (the old usmanmuniir.github.io/umarac/ address forwards there)
 
 ## Ads tracking (one file for the whole site)
 
@@ -45,9 +45,12 @@ If the rating changes, find and replace `<b class="ltr">5.0</b>` in all files.
 
 Find and replace in all files: `96567615855`, `6761 5855` and `67615855`.
 
-## Custom domain later
+## Custom domain
 
-Settings → Pages → Custom domain. The site's links keep working on the new domain, but `sitemap.xml`, `404.html` and the link-preview picture address (`og:image` in every page) contain the github.io address and need regenerating.
+The site runs on **umarac.oudzy.com** (Cloudflare DNS: CNAME `umarac` → `usmanmuniir.github.io`, DNS only).
+The `CNAME` file in this folder keeps GitHub Pages on that domain: leave it in the repo.
+`sitemap.xml`, `404.html` and the link-preview picture address (`og:image` in every page) use umarac.oudzy.com,
+so they need regenerating if the domain ever changes.
 
 ## Confirm with the client before running ads
 
